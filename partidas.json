@@ -1,0 +1,60 @@
+[
+    {
+        "username": "brunisho",
+        "word": "silla",
+        "date": "2026-12-09 19:45:41",
+        "result": "ganada",
+        "attempts_used": 3,
+        "attempts": [
+            {
+                "word": "adios",
+                "result": [
+                    "present",
+                    "absent",
+                    "present",
+                    "absent",
+                    "present"
+                ]
+            },
+            {
+                "word": "asdas",
+                "result": [
+                    "present",
+                    "present",
+                    "absent",
+                    "absent",
+                    "absent"
+                ]
+            },
+            {
+                "word": "silla",
+                "result": [
+                    "correct",
+                    "correct",
+                    "correct",
+                    "correct",
+                    "correct"
+                ]
+            }
+        ]
+    },
+    {
+        "username": "brunisho",
+        "word": "perro",
+        "date": "2026-12-09 19:45:52",
+        "result": "ganada",
+        "attempts_used": 1,
+        "attempts": [
+            {
+                "word": "perro",
+                "result": [
+                    "correct",
+                    "correct",
+                    "correct",
+                    "correct",
+                    "correct"
+                ]
+            }
+        ]
+    }
+]
