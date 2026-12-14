@@ -21,4 +21,8 @@ def ultimas_partidas(nombre):
     for partida in cargar_json(ARCHIVO_PARTIDAS):
         if partida["username"] == nombre:
             propias.append(partida)
-    return propias[-10:]
+
+    while len(propias) > 10:
+        propias.pop(0)
+
+    return propias

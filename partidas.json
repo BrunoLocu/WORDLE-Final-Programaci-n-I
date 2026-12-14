@@ -56,5 +56,123 @@
                 ]
             }
         ]
+    },
+    {
+        "username": "Bruno",
+        "word": "banco",
+        "date": "2026-12-11 14:09:44",
+        "result": "ganada",
+        "attempts_used": 5,
+        "attempts": [
+            {
+                "word": "mesan",
+                "result": [
+                    "absent",
+                    "absent",
+                    "absent",
+                    "present",
+                    "present"
+                ]
+            },
+            {
+                "word": "nariz",
+                "result": [
+                    "present",
+                    "correct",
+                    "absent",
+                    "absent",
+                    "absent"
+                ]
+            },
+            {
+                "word": "tanto",
+                "result": [
+                    "absent",
+                    "correct",
+                    "correct",
+                    "absent",
+                    "correct"
+                ]
+            },
+            {
+                "word": "manpo",
+                "result": [
+                    "absent",
+                    "correct",
+                    "correct",
+                    "absent",
+                    "correct"
+                ]
+            },
+            {
+                "word": "banco",
+                "result": [
+                    "correct",
+                    "correct",
+                    "correct",
+                    "correct",
+                    "correct"
+                ]
+            }
+        ]
+    },
+    {
+        "username": "Bruno",
+        "word": "carro",
+        "date": "2026-12-11 14:15:42",
+        "result": "ganada",
+        "attempts_used": 5,
+        "attempts": [
+            {
+                "word": "adios",
+                "result": [
+                    "present",
+                    "absent",
+                    "absent",
+                    "present",
+                    "absent"
+                ]
+            },
+            {
+                "word": "banco",
+                "result": [
+                    "absent",
+                    "correct",
+                    "absent",
+                    "present",
+                    "correct"
+                ]
+            },
+            {
+                "word": "carpo",
+                "result": [
+                    "correct",
+                    "correct",
+                    "correct",
+                    "absent",
+                    "correct"
+                ]
+            },
+            {
+                "word": "carto",
+                "result": [
+                    "correct",
+                    "correct",
+                    "correct",
+                    "absent",
+                    "correct"
+                ]
+            },
+            {
+                "word": "carro",
+                "result": [
+                    "correct",
+                    "correct",
+                    "correct",
+                    "correct",
+                    "correct"
+                ]
+            }
+        ]
     }
 ]

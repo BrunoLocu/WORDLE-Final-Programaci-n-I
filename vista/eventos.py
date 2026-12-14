@@ -59,9 +59,6 @@ def manejar_menu(evento, controles, estado):
     if clic_en(controles["jugar"]["rect"], evento):
         estado["partida"] = nueva_partida(estado["palabras"])
         estado["pantalla"] = "juego"
-    elif clic_en(controles["historial"], evento):
-        estado["historial"] = ultimas_partidas(estado["usuario"])
-        estado["pantalla"] = "historial"
     elif clic_en(controles["daltonismo"][False]["rect"], evento):
         activado = not estado["daltonismo"]
         guardar_daltonismo(estado["usuario"], activado)
@@ -102,6 +99,5 @@ def manejar_evento(evento, controles, estado):
         manejar_menu(evento, controles, estado)
     elif pantalla == "juego":
         manejar_partida(evento, controles, estado)
-    elif pantalla in ("historial", "resultado"):
-        if clic_en(controles["volver_" + pantalla]["rect"], evento):
-            estado["pantalla"] = "menu"
+    elif pantalla == "resultado" and clic_en(controles["volver_resultado"]["rect"], evento):
+        estado["pantalla"] = "menu"

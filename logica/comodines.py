@@ -1,20 +1,6 @@
 from random import choice
 
 
-TEMAS = {
-    "perro": "Animales dom\u00e9sticos",
-    "cable": "Electricidad",
-    "plaza": "Espacios p\u00fablicos",
-    "nieve": "Fen\u00f3menos meteorol\u00f3gicos",
-    "barco": "Transporte acu\u00e1tico",
-    "libro": "Lectura",
-    "campo": "Entorno rural",
-    "verde": "Colores",
-    "limon": "Frutas",
-    "silla": "Muebles"
-}
-
-
 def revelar_letra(palabra, intentos):
     posiciones = list(range(len(palabra)))
     for intento in intentos:
@@ -27,14 +13,6 @@ def revelar_letra(palabra, intentos):
 
     posicion = choice(posiciones)
     return posicion, palabra[posicion]
-
-
-def obtener_tema(palabra):
-    if palabra in TEMAS:
-        return TEMAS[palabra]
-    if len(set(palabra)) < len(palabra):
-        return "Palabras con letras repetidas"
-    return "Palabras sin letras repetidas"
 
 
 def contar_vocales(palabra):
@@ -54,7 +32,7 @@ def usar_comodin(partida, tipo):
     if tipo == "letra":
         comodines[tipo] = revelar_letra(palabra, partida["intentos"])
     elif tipo == "tema":
-        comodines[tipo] = obtener_tema(palabra)
+        comodines[tipo] = partida["categoria"]
     elif tipo == "vocales":
         comodines[tipo] = contar_vocales(palabra)
 

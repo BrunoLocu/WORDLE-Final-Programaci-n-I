@@ -37,15 +37,21 @@ def dibujar_menu(ventana, controles, estado):
     dibujar_boton(ventana, controles["salir"])
     dibujar_texto(ventana, "\u00daltimas partidas", (585, 96), 36, TEXTO_CLARO)
 
-    partidas = estado["historial"][-4:]
+    partidas = estado["historial"]
     if not partidas:
         dibujar_texto(ventana, "Todav\u00eda no hay partidas", (585, 236), 28, TEXTO_CLARO)
 
+    partidas_invertidas = []
+    i = len(partidas) - 1
+    while i >= 0:
+        partidas_invertidas.append(partidas[i])
+        i -= 1
+
     y = 175
-    for partida in reversed(partidas):
+    for partida in partidas_invertidas:
         texto = f"{partida['word'].upper()} - {partida['result']} - {partida['attempts_used']} intentos"
         dibujar_texto(ventana, texto, (585, y), 24, TEXTO_CLARO)
-        y += 42
+        y += 40
 
 
 def dibujar_leyenda(ventana):
@@ -137,20 +143,6 @@ def dibujar_resultado(ventana, controles, partida):
     dibujar_boton(ventana, controles["volver_resultado"])
 
 
-def dibujar_historial(ventana, controles, partidas):
-    dibujar_texto(ventana, "\u00daLTIMAS 10 PARTIDAS", (400, 60), 48)
-    if not partidas:
-        dibujar_texto(ventana, "Todav\u00eda no hay partidas", (400, 280), 34, GRIS)
-
-    y = 115
-    for partida in reversed(partidas):
-        texto = f"{partida['date']} | {partida['word'].upper()} | {partida['result']} | {partida['attempts_used']} intentos"
-        dibujar_texto(ventana, texto, (115, y), 25, centrado=False, fuente=None)
-        y += 36
-
-    dibujar_boton(ventana, controles["volver_historial"])
-
-
 def dibujar_pantalla(ventana, controles, estado):
     pantalla = estado["pantalla"]
     if pantalla in ("inicio", "registro"):
@@ -161,7 +153,5 @@ def dibujar_pantalla(ventana, controles, estado):
         dibujar_texto(ventana, "WORDLE", (400, 33), 46)
         dibujar_tablero(ventana, estado["partida"], estado["daltonismo"])
         dibujar_comodines(ventana, controles["comodines"], estado["partida"])
-    elif pantalla == "historial":
-        dibujar_historial(ventana, controles, estado["historial"])
     elif pantalla == "resultado":
         dibujar_resultado(ventana, controles, estado["partida"])

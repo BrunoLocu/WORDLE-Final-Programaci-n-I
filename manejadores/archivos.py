@@ -17,7 +17,14 @@ def preparar_archivos():
 
     if not os.path.exists(ARCHIVO_PALABRAS):
         with open(ARCHIVO_PALABRAS, "w", encoding="utf-8") as archivo:
-            archivo.write("perro\ncable\nplaza\nnieve\nbarco\n")
+            archivo.write(
+                "categoria,palabra\n"
+                "Animales,perro\n"
+                "Electricidad,cable\n"
+                "Espacios publicos,plaza\n"
+                "Clima,nieve\n"
+                "Transporte,barco\n"
+            )
 
 
 def cargar_json(ruta):
@@ -36,9 +43,13 @@ def guardar_json(ruta, datos):
 def cargar_palabras():
     palabras = []
     with open(ARCHIVO_PALABRAS, "r", newline="", encoding="utf-8") as archivo:
-        for fila in csv.reader(archivo):
-            if fila:
-                palabra = fila[0].strip().lower()
-                if len(palabra) == LARGO_PALABRA and palabra.isalpha():
-                    palabras.append(palabra)
+        filas = csv.reader(archivo)
+        next(filas, None)  # Salta el encabezado.
+        for fila in filas:
+            if len(fila) == 2:
+                categoria = fila[0].strip()
+                palabra = fila[1].strip().lower()
+                if len(palabra) == LARGO_PALABRA:
+                    palabras.append((categoria, palabra))
+
     return palabras

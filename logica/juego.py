@@ -6,11 +6,10 @@ MAX_INTENTOS = 6
 
 
 def nueva_partida(palabras):
-    palabra = "perro"
-    if palabras:
-        palabra = choice(palabras)
+    categoria, palabra = choice(palabras)
 
     return {
+        "categoria": categoria,
         "palabra": palabra,
         "ingreso": "",
         "intentos": [],
@@ -22,9 +21,11 @@ def nueva_partida(palabras):
 
 def comparar_palabras(ingreso, palabra):
     resultado = ["absent"] * LARGO_PALABRA
-    disponibles = list(palabra)
+    disponibles = []
 
-    # Primero se reservan los aciertos para no contar dos veces una letra.
+    for letra in palabra:
+        disponibles.append(letra)
+
     for i in range(LARGO_PALABRA):
         if ingreso[i] == palabra[i]:
             resultado[i] = "correct"

@@ -17,13 +17,11 @@ def crear_controles():
         "registrar": crear_boton("Crear cuenta", (244, 422, 312, 68), ROJO, 30),
         "volver_inicio": crear_boton("Volver", (244, 506, 312, 68), GRIS, 30),
         "jugar": crear_boton("Jugar", (20, 198, 315, 176), VERDE, 38),
-        "historial": pygame.Rect(410, 70, 320, 70),
         "daltonismo": {
             False: crear_boton("Daltonismo: desactivado", rect_daltonismo, GRIS, 21),
             True: crear_boton("Daltonismo: activado", rect_daltonismo, VERDE, 21)
         },
         "salir": crear_boton("Cerrar sesi\u00f3n", (20, 488, 315, 88), VERDE, 34),
-        "volver_historial": crear_boton("Volver al men\u00fa", (290, 510, 220, 50), GRIS, 28),
         "volver_resultado": crear_boton("Volver al men\u00fa", (290, 430, 220, 50), VERDE, 28),
         "comodines": {
             "letra": crear_boton("Revelar letra", (165, 465, 150, 44), VERDE, 19),
